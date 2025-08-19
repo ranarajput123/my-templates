@@ -1,0 +1,55 @@
+# ---------------------------
+# Python
+# ---------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+
+# ---------------------------
+# Virtual Environments
+# ---------------------------
+venv/
+.venv/
+
+# ---------------------------
+# Tool Caches
+# ---------------------------
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.dmypy.json
+.pyright/
+ruff_cache/
+
+# ---------------------------
+# Environment Variables
+# ---------------------------
+.env
+.env.*
+!.env.template
+!.env.template
+
+# ---------------------------
+# Editor / IDE
+# ---------------------------
+.vscode-test
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+.idea/
+*.iml
+
+# ---------------------------
+# OS-specific
+# ---------------------------
+.DS_Store
+Thumbs.db

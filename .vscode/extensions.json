@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "charliermarsh.ruff",        // Ruff formatter + linter
+    "ms-python.python",          // Core Python extension
+    "ms-python.vscode-pylance",  // Pylance (language server, auto-imports, type checking)
+    "tamasfe.even-better-toml"   // TOML syntax support (for pyproject.toml)
+  ]
+}
