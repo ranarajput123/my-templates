@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  database:
+    image: gcr.io/cloud-spanner-emulator/emulator
+    # gRPC: 9010, Admin/HTTP: 9020
+    ports:
+      - "9010:9010"
+      - "9020:9020"
+  
+  db-init:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim
+    depends_on:
+      database:
+        condition: service_started
+    environment:
+      SPANNER_EMULATOR_HOST: database:9010
+      CLOUDSDK_API_ENDPOINT_OVERRIDES_SPANNER: http://database:9020/
+      CLOUDSDK_CORE_PROJECT: ${DB_PROJECT_ID:-local-db-project}
+      SPANNER_INSTANCE: ${DB_INSTANCE_ID:-local-db-instance}
+      SPANNER_DATABASE: ${DB_ID:-local-db-id}
+    command:
+      - /bin/bash
+      - -lc
+      - |
+        set -e
+        # wait for REST port
+        for i in $(seq 1 60); do (exec 3<>/dev/tcp/database/9020) && break || sleep 1; done
+        gcloud config set auth/disable_credentials true
+        gcloud config set project "$${CLOUDSDK_CORE_PROJECT}"
+        # (optional) set override via config too:
+        gcloud config set api_endpoint_overrides/spanner "http://database:9020/"
+        gcloud spanner instances create "$${SPANNER_INSTANCE}" --config=emulator-config --description='Local Emulator' --nodes=1 || true
+        gcloud spanner databases create "$${SPANNER_DATABASE}" --instance="$${SPANNER_INSTANCE}" || true
+        gcloud spanner instances list
+        gcloud spanner databases list --instance="$${SPANNER_INSTANCE}"
+        echo "Spanner emulator ready: $${SPANNER_INSTANCE}/$${SPANNER_DATABASE}"
+        # mark healthy, then hold for 10 seconds so 'service_healthy' can trigger for the service container
+        touch /ready
+        sleep "$${DB_INIT_HOLD_SECONDS:-10}"
+        echo "db-init done; exiting."
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /ready"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+      start_period: 2s
+
+  service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        FLASK_ENV: development
+    depends_on:
+      db-init:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/.venv
+    environment:
+      DEPLOYMENT_STAGE: LOCAL
+      PORT: 8080
+      SPANNER_EMULATOR_HOST: database:9010
+      DB_PROJECT_ID: ${DB_PROJECT_ID:-local-db-project}
+      DB_INSTANCE_ID: ${DB_INSTANCE_ID:-local-db-instance}
+      DB_ID: ${DB_ID:-local-db-id}
+    ports:
+      - "8080:8080"

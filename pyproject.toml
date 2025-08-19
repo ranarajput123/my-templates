@@ -1,0 +1,89 @@
+# --------------------------- --------------------------- Typing + Linting + Formatting  ---------------------------  --------------------------- #
+
+# Ruff (lint + import sort + formatter)
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["dist", "build", ".venv", "venv", "migrations"]
+
+[tool.ruff.lint]
+# extras (B=bugbear, I=isort, UP=pyupgrade, S=bandit)
+select = ["E", "F", "W", "B", "I", "UP", "S"]
+ignore = ["E203"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["my_app"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # allow assert in tests
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+line-ending = "lf"
+
+# pyright (static typing)
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+include = ["my_app", "tests"]
+extraPaths = ["."]
+venvPath = "."
+venv = ".venv"
+reportMissingImports = true
+useLibraryCodeForTypes = true
+
+
+# --------------------------- --------------------------- Testing  ---------------------------  --------------------------- #
+[tool.pytest.ini_options]
+addopts = "-q --maxfail=1 --disable-warnings --strict-markers --cov=my_app --cov-report=term-missing"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["my_app"]
+omit = ["*/__init__.py", "*/wsgi.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
+
+# --------------------------- --------------------------- Building & Versioning  ---------------------------  --------------------------- #
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+
+# --------------------------- --------------------------- Project Info  ---------------------------  --------------------------- #
+[tool.poetry]
+name = "my-app"
+description = "Flask Python template - change-me"
+readme = "README.md"
+version = "0.1.0"
+license = "MIT"
+authors = ["ranarajput123 <ranasarmad1996@gmail.com>"]
+packages = [{ include = "my_app"}]
+
+# --------------------------- --------------------------- Scripts  ---------------------------  --------------------------- #
+[tool.poetry.scripts]
+
+# --------------------------- --------------------------- Dependencies  ---------------------------  --------------------------- #
+[tool.poetry.dependencies]
+python = ">=3.12,<4.0"
+pydantic-settings = "^2.10.1"
+spectree = "^1.4.11"
+colorama = "^0.4.6"
+flask = "^3.1.1"
+requests = "^2.32.4"
+pydantic = "^2.11.7"
+sqlalchemy = "^2.0.43"
+sqlalchemy-spanner = "^1.14.0"
+google-cloud-spanner = "^3.57.0"
+dotenv = "^0.9.9"
+gunicorn = "^23.0.0"
+
+[tool.poetry.group.dev.dependencies]
+types-requests = "*"
+ruff = "^0.12.9"
+pyright = "^1.1.403"

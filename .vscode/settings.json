@@ -1,0 +1,51 @@
+{
+    "cSpell.words": [
+      "addopts",
+      "apidoc",
+      "appcontext",
+      "autoflush",
+      "autogen",
+      "CLOUDSDK",
+      "cloudsdktool",
+      "colorama",
+      "dotenv",
+      "gunicorn",
+      "healthcheck",
+      "isort",
+      "jsonify",
+      "levelname",
+      "maxfail",
+      "Mypy",
+      "poolclass",
+      "pycache",
+      "pydantic",
+      "pyproject",
+      "pyright",
+      "Pytest",
+      "pythonpath",
+      "pyupgrade",
+      "redoc",
+      "reqs",
+      "sessionmaker",
+      "spectree",
+      "sqlalchemy",
+      "testpaths",
+      "venv",
+      "venvs",
+      "VIRTUALENVS",
+      "WSGI"
+    ],
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll.ruff":"always"
+  },
+  "ruff.lint.enable": true,
+  "ruff.format.enable": true,
+  "python.languageServer": "Pylance",
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.indexing": true
+}
