@@ -1,0 +1,86 @@
+{
+  "name": "change-me-to-service-name",
+  "version": "0.0.1",
+  "description": "PLACEHOLDER: Add service description",
+  "main": "src/index.ts",
+  "repository": "PLACEHOLDER: Add repository url",
+  "author": "Rana Sarmad Rajput @ ranasarmad1996@gmail.com",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "yarn generate-specs && tsc -p ./tsconfig.build.json",
+    "start": "node dist/index.js",
+    "start:dev": "concurrently \"nodemon -x 'yarn generate-specs'\" \"nodemon\"",
+    "db:bootstrap": "ts-node --transpile-only scripts/ensure-spanner-migrations.ts",
+    "db:create": "typeorm-ts-node-commonjs migration:create src/database/migrations/migration",
+    "db:apply": "typeorm-ts-node-commonjs migration:run -d src/database",
+    "test": "TZ=Europe/London jest ./src --config ./jest.unit.config.ts --runInBand",
+    "test:integration": "NODE_ENV=test TZ=Europe/London jest ./integration-tests --config ./jest.integration.config.ts --runInBand --forceExit",
+    "types": "npm-run-all -s types:*",
+    "types:some-external-service": "ts-node ./scripts/types-from-remote-swagger-nodejs.ts --repo=<external-service-repo-url> --filePath=<file-path-to-spec-file> --outputName=<output-file-name> --namespace=<namespace-for-dts-file> && yarn format:generated",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check-circular-dep": "madge --circular --extensions ts,tsx src/",
+    "generate-specs": "tsoa spec-and-routes && yarn format:generated",
+    "format": "prettier --write .",
+    "format:generated": "prettier --write src/__generated__/*.ts",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@google-cloud/spanner": "^8.1.0",
+    "axios": "^1.11.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1",
+    "reflect-metadata": "^0.2.2",
+    "swagger-ui-express": "^5.0.1",
+    "tsoa": "^6.6.0",
+    "typeorm": "^0.3.25",
+    "uuid": "^11.1.0",
+    "winston": "^3.17.0",
+    "winston-transport": "^4.9.0",
+    "yargs": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29",
+    "@types/lodash": "^4.17.20",
+    "@types/swagger-ui-express": "^4.1.8",
+    "@typescript-eslint/eslint-plugin": "^8.39.1",
+    "@typescript-eslint/parser": "^8.39.1",
+    "concurrently": "^9.2.0",
+    "dotenv-cli": "^10.0.0",
+    "dtsgenerator": "^3.19.2",
+    "eslint": "^9.33.0",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import-typescript": "^0.0.4",
+    "husky": "^9.1.7",
+    "jest": "^29",
+    "lint-staged": "^16.1.5",
+    "madge": "^8.0.0",
+    "nock": "^14.0.10",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.6.2",
+    "ts-jest": "^29",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "src"
+    ],
+    "ignore": [
+      "src/__generated__/routes.ts"
+    ],
+    "ext": "ts",
+    "exec": "ts-node src/index.ts"
+  },
+  "lint-staged": {
+    "**/*.{ts,tsx}": [
+      "yarn lint:fix",
+      "yarn format",
+      "yarn format:generated",
+      "yarn check-circular-dep"
+    ]
+  }
+}

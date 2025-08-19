@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint", // ESLint extension
+    "esbenp.prettier-vscode", // Prettier extension
+    "streetsidesoftware.code-spell-checker", // Spell Checker
+    "eamodio.gitlens", // GitLens for Git insights
+    "ms-azuretools.vscode-docker", // Docker
+    "rangav.vscode-thunder-client", // Thunder Client for API testing
+    "mikestead.dotenv", // dotenv file syntax support
+    "arjun.swagger-viewer" // Swagger doc viewer
+  ]
+}

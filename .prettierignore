@@ -1,0 +1,9 @@
+ 
+node_modules/*
+public
+dist/*
+*.yaml
+*.yml
+build
+.env
+spec/*
